@@ -1,0 +1,95 @@
+# Third-Party Notices and Adapted Code
+
+Digues is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+See LICENSE for the full license text.
+
+## Adapted upstream components
+
+### PhotoCrop (`Packages/PhotoCrop`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 4334a025cfdfcbf10ed5d98d5f07914797e7c19f
+- Upstream paths:
+  - `submodules/TelegramUI/Components/MediaCropComponent`
+  - `submodules/TelegramUI/Components/MediaEditor/Sources/MediaEditorCropPerspective.swift`
+  - `submodules/LegacyComponents/LegacyImages.xcassets/Editor`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios; original GPL-2.0 text in `Packages/PhotoCrop/COPYING`)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-03, updated 2026-12-11): replaced framework-specific layout, animation and haptic dependencies, and added circular avatar crop support. See `Packages/PhotoCrop/NOTICE`.
+
+### ContextMenu (`Digues/Design/ContextMenu`, `Digues/ChatList/ChatPeekMenu.swift`, `Digues/Chat/History/HistoryMessageMenu.swift`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 4334a025cfdfcbf10ed5d98d5f07914797e7c19f
+- Upstream paths:
+  - `submodules/Display/Source/ContextGesture.swift`
+  - `submodules/Display/Source/ContextControllerSourceNode.swift`
+  - `submodules/Display/Source/NavigationBackgroundView.swift`
+  - `submodules/Display/Source/CAAnimationUtils.swift`
+  - `submodules/UIKitRuntimeUtils/Source/UIKitRuntimeUtils/UIKitUtils.m`
+  - `submodules/TelegramUI/Components/ContextControllerImpl/Sources/ContextControllerExtractedPresentationNode.swift`
+  - `submodules/TelegramUI/Components/ContextControllerImpl/Sources/ContextSourceContainer.swift`
+  - `submodules/ReactionSelectionNode/Sources/ReactionContextNode.swift`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-13): adapted press-squeeze gesture, spring curves, tintless blur backdrop with Light/Dark dim colours, controller-preview context overlay, and staggered reaction strip entrance onto UIKit views without AsyncDisplayKit.
+
+### Header edge effect (`Digues/Design/HeaderEdgeEffectView.swift`, `Digues/ChatList/ChatFolderPager.swift`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 4334a025cfdfcbf10ed5d98d5f07914797e7c19f
+- Upstream paths:
+  - `submodules/TelegramUI/Components/EdgeEffect/Sources/EdgeEffect.swift`
+  - `submodules/TelegramUI/Components/ChatListHeaderComponent/Sources/ChatListNavigationBar.swift`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-14): the chat list header's tinted fade (0.85 alpha, 54pt edge, 14pt below the folder tabs, pinned-colour blend) as a plain UIView mask with the upstream gradient curve resampled to 22 stops, without the variable blur.
+
+### Notifications (`Shared/App/MessageNotification.swift`, `Shared/App/NotificationNames.swift`, `Shared/App/NotificationAvatarRenderer.swift`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 6ef764842d245cb6ca523455d30551e83e8448a7
+- Upstream paths:
+  - `Telegram/NotificationService/Sources/NotificationRecipientAccount.swift`
+  - `Telegram/NotificationService/Sources/NotificationService.swift`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-13): adapted multi-profile notification title formatting with RTL arrow direction (`NotificationNames`) and CoreGraphics/CoreText circular initials rendering (`NotificationAvatarRenderer`) for shared iOS, macOS, and Notification Service Extension use.
+
+### ComposerSendEntrance (`Digues/Chat/Composer/ComposerSendEntrance.swift`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 4334a025cfdfcbf10ed5d98d5f07914797e7c19f
+- Upstream paths:
+  - `submodules/TelegramUI/Components/Chat/ChatTextInputPanelNode/Sources/ChatTextInputPanelNode.swift`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-14): adapted the send button scale, blur, opacity and additive icon entrance transition to a SwiftUI `Transition` and Core Animation helper.
+
+### Sticker and Emoji Panel (`Digues/Chat/Stickers/PanelGridLayout.swift`, `Digues/Chat/Stickers/PanelSectionStripView.swift`, `Digues/Chat/Stickers/PanelGridScrollView.swift`, `Digues/Chat/Stickers/StickerPanel.swift`)
+
+- Upstream: Telegram for iOS (https://github.com/TelegramMessenger/Telegram-iOS)
+- Revision: 4334a025cfdfcbf10ed5d98d5f07914797e7c19f
+- Upstream paths:
+  - `submodules/TelegramUI/Components/EntityKeyboard/Sources/EmojiPagerContentComponent.swift`
+  - `submodules/TelegramUI/Components/EntityKeyboard/Sources/EntityKeyboardTopPanelComponent.swift`
+  - `submodules/TelegramUI/Components/Chat/ChatMessageStickerItemNode/Sources/ChatMessageStickerItemNode.swift`
+  - `submodules/TelegramUI/Sources/Chat/ChatMessageTransitionNode.swift`
+- Upstream license: GPL-2.0-or-later (https://telegram.org/apps#telegram-for-ios)
+- License in Digues: elected under GPL-3.0-or-later
+- Local changes (2026-12-14): adapted the precomputed section/item grid layout, spring-animated `scrollToItemGroup` jump, sliding top-strip highlight with two-neighbor `scrollRectToVisible`, and sticker send flight snapshot crossfade and source-cell pop-back onto UIKit views without AsyncDisplayKit or ComponentFlow.
+
+### ThorVG (`Packages/ThorVG`)
+
+- Upstream: ThorVG (https://github.com/thorvg/thorvg)
+- Version: v1.1.0
+- Upstream license: MIT (full text in `Packages/ThorVG/LICENSE`)
+- Build configuration (2026-12-13): static XCFramework (`ios-arm64`, `ios-arm64_x86_64-simulator`, `macos-arm64_x86_64`) built with `-Dengines=cpu -Dloaders=lottie -Dsavers= -Dbindings=capi -Dextra= -Dfile=false -Dstatic=true` (no Lottie expressions / JerryScript, no file I/O).
+
+### MessageKeyComparison (`Shared/Info/MessageKeyComparison.swift`)
+
+- Upstream: Parla (https://github.com/trufae/parla)
+- Revision: ace5a10
+- Upstream path: `src/message_key_comparison.vala`
+- Upstream license: GPL-3.0
+- Local changes (2026-12-14): ported OpenPGP fingerprint parsing and SHA-256 emoji code generation to Swift using CryptoKit and NSRegularExpression.
